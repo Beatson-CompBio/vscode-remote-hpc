@@ -11,14 +11,10 @@ if [ ! -f "${HOME:-~}/.ssh/vscode-remote-hostkey" ]; then
     ssh-keygen -t ed25519 -f ${HOME:-~}/.ssh/vscode-remote-hostkey -N ""
 fi
 
-if [ -f "/usr/sbin/sshd" ]; then
-    sshd_cmd=/usr/sbin/sshd
+if [ -f "/sbin/sshd" ]; then
+    sshd_cmd=/sbin/sshd
 else
     sshd_cmd=sshd
 fi
 
-$sshd_cmd -D -p $1 -f /dev/null -h ${HOME:-~}/.ssh/vscode-remote-hostkey \
-    -o AuthorizedKeysFile=${HOME:-~}/.ssh/authorized_keys \
-    -o StrictModes=no \
-    -o PubkeyAuthentication=yes \
-    -o PasswordAuthentication=no
+$sshd_cmd -D -p $1 -f /dev/null -h ${HOME:-~}/.ssh/vscode-remote-hostkey
