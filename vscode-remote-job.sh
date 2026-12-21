@@ -17,4 +17,6 @@ else
     sshd_cmd=sshd
 fi
 
-$sshd_cmd -D -p $1 -f /dev/null -h ${HOME:-~}/.ssh/vscode-remote-hostkey
+$sshd_cmd -D -p "$1" -f /dev/null \
+    -h "$HOME/.ssh/vscode-remote-hostkey" \
+    -o "SetEnv=SLURM_JOB_ID=$SLURM_JOB_ID"

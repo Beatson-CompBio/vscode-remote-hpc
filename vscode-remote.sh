@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # Set your Slurm parameters for GPU and CPU jobs here
-SBATCH_PARAM_CPU="--partition=interactive -t 12:00:00 --mem=32G -c 4"
-SBATCH_PARAM_GPU="--mem=32G --cpus-per-task=4 --partition=interactive-gpu --gres=shard:10 --time=1-00:00:00"
+SBATCH_PARAM_CPU="--partition=interactive -t 12:00:00 --mem=12G -c 4"
+SBATCH_PARAM_GPU="--mem=12G --cpus-per-task=4 --partition=gpu --gres=shard:2 --time=12:00:00"
 
 # The time you expect a job to start in (seconds)
 # If a job doesn't start within this time, the script will exit and cancel the pending job
